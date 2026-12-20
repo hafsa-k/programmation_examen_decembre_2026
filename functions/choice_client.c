@@ -33,7 +33,6 @@ void dispatch_choice(type_reservation_t choice, client_t *client, int number_of_
     //debug
     printf("%i",number_of_client);
     //end debug
-    //test envoie github
 }
 
 void choice_client(client_t *client, int number_of_client) {

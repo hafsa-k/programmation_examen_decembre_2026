@@ -21,8 +21,8 @@
 #define MAX_SLOT_OF_RESERVATION 20
 
 int main(void) {
-    client_t client; 
-    printf("Marhaba, bienvenue au Lys hotel de Namur\n");
+    client_t client;
+    printf("Bienvenue au Lys hotel de Namur\n");
     choice_client(&client, NUMBER_OF_CLIENT);
     return 0;
 }

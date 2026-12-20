@@ -3,5 +3,5 @@
 #include "../structures/struct_client.h"
 
 void create_new_reservation(client_t *client, int number_of_client);
-
+bool is_client_name_no_space(char client[]);
 #endif
