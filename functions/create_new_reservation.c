@@ -19,15 +19,11 @@
 #define TWENTYEIGHT 28
 #define THIRTY 30
 #define THIRTYONE 31
+#define BASEPRICE 40
+#define HIGHPRICE 60
 
 bool is_client_name_no_space(char client[]) {
     for (int i = 0; client[i] != '\0'; i++) {
-        //version simple
-        // if(!(last_name[i] >= 'a' && last_name[i] <= 'z') && 
-        // !(last_name[i] >= 'A' && last_name[i] <= 'Z') &&
-        // last_name[i] != '-') {
-
-        //version avec isspace && isdigit
         if(isspace(client[i]) || isdigit(client[i]) && client[i] != '-') {
             printf("Aucun espace, chiffre ou caractère spéciaux ne sont autorisé\n");
             return false;
@@ -53,6 +49,20 @@ int number_of_day(int month, int year) {
     } else {
         return THIRTYONE;
     }
+}
+int calcul_price(client_t client[], int price, int number_night){
+    int total_price = 0;
+    price = BASEPRICE;
+    if((client->arrival_date.month == 6 &&  (client->arrival_date.day > 14 && client->arrival_date.day < 32))
+    || (client->arrival_date.month == 7) 
+    || (client->arrival_date.month == 8)) {
+        price = HIGHPRICE;
+    }
+    for (int i = 0; i < number_night; i++) {
+        total_price += price;
+    }
+
+    return total_price;
 }
 
 bool is_valide_date(int day, int month, int year) {
@@ -110,12 +120,7 @@ void save_client_id(int id_client,char first_name[], char last_name[], client_t 
 }
 
 void create_new_reservation(client_t *client, int number_of_client) {
-    //todo : appeler la structure 
-    // inscrire nom, prenom, date d'arrivée et le nombre de nuit 
-    // Critère : 
-    
-    //Nom : entre A et Z ey entre a et Z et - pour les prenoms composés.
-    //Nom : pas d'accent, ni autre signes diacritiques 
+    int price = 0;
     do {
         printf("Nom : ");
         scanf(" %50[^\n]", client[number_of_client].last_name);
@@ -123,12 +128,7 @@ void create_new_reservation(client_t *client, int number_of_client) {
     if(is_client_name_no_space(client[number_of_client].last_name)) {
         client[number_of_client].last_name[0] = toupper(client[number_of_client].last_name[0]);
     }
-    //debug
-    //printf("Le Nom choisi : %s\n", client[number_of_client].last_name);
-    //end debug
     
-    //Prenom : entre A et Z ey entre a et Z et - pour les prenoms composés.
-    //Prenom : pas d'accent, ni autre signes diacritiques 
     do {
         printf("Prénom : ");
         scanf(" %50[^\n]", client[number_of_client].first_name);
@@ -136,29 +136,19 @@ void create_new_reservation(client_t *client, int number_of_client) {
     if(is_client_name_no_space(client[number_of_client].first_name)) {
         client[number_of_client].first_name[0] = toupper(client[number_of_client].first_name[0]);
     }
-    //debug
-    //printf("Le prenom choisi : %s\n", client[number_of_client].first_name);
-    //end debug
-
-    //Jour : calcule du jour pour verifier que jour <= 30 || jour <= 31 || jour <= 28 //exercice vue en cours
-    //Jour : année bisextiles //exercice vue en cours
-    //Jour : Mise en place du format
+    
     do {
         printf("Date (format dd/mm/yyyy): ");
         scanf(" %d/%d/%d", &client[number_of_client].arrival_date.day, &client[number_of_client].arrival_date.month, &client[number_of_client].arrival_date.year);
     } while (!is_valide_date(client[number_of_client].arrival_date.day, client[number_of_client].arrival_date.month, client[number_of_client].arrival_date.year));
-    //debug
-    //printf("La date choisi : %d/%d/%d\n", client[number_of_client].arrival_date.day, client[number_of_client].arrival_date.month, client[number_of_client].arrival_date.year);
-    //end debug
+    
     do {
         printf("Nombre de nuit: ");
         scanf("%i", &client[number_of_client].number_night);
         printf("Vous avez choisi: %i nuit\n",client[number_of_client].number_night);
     } while (!is_valid_number_night(client[number_of_client].number_night));
+   
     save_client_id(client[number_of_client].client_id, client[number_of_client].first_name, client[number_of_client].last_name, client, number_of_client);
-    //debug
-    //printf("le client id %i",client[number_of_client].client_id);
-    //end debug
     number_of_client++;
     //return to starting point 
     choice_client(client, number_of_client);

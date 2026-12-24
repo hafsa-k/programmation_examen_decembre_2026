@@ -4,4 +4,6 @@
 
 void create_new_reservation(client_t *client, int number_of_client);
 bool is_client_name_no_space(char client[]);
+bool is_valide_date(int day, int month, int year);
+int number_of_day(int month, int year);
 #endif
