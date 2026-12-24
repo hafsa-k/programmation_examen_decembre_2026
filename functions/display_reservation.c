@@ -3,25 +3,8 @@
 #include "display_reservation.h"
 #include "./../structures/struct_client.h"
 #include "./choice_client.h"
-//to delete after moving other functions inside
-#include "./create_new_reservation.h"
-#include <ctype.h>
-
-void display_all_date_of_reservation(client_t client[], int number_night) {
-    date_t date_calcul = client->arrival_date;
-    for (int i = 0; i < number_night; i++) {
-        printf("%d/%d/%d\n", date_calcul.day, date_calcul.month, date_calcul.year);
-        date_calcul.day++;
-        if(date_calcul.day > number_of_day(date_calcul.month, date_calcul.year)){
-            date_calcul.day = 01;
-            date_calcul.month++; 
-            if(date_calcul.month == 13) {
-                date_calcul.month = 01;
-                date_calcul.year++;
-            }
-        }
-    }
-}
+#include "./../modules/format_element.h"
+#include "./../modules/element_related_to_clients.h"
 
 void display_reservation(client_t *client, int number_of_client) {
     char research_last_name[51];

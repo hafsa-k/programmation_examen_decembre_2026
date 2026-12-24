@@ -3,8 +3,8 @@
 #include "delete_reservation.h"
 #include "./../structures/struct_client.h"
 #include "choice_client.h"
-#include "display_reservation.h"
-#include "create_new_reservation.h"
+#include "./../modules/format_element.h"
+#include "./../modules/element_related_to_clients.h"
 
 void delete_reservation(client_t *client, int number_of_client) {
     char research_last_name[51];
