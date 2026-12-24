@@ -32,6 +32,18 @@ bool is_client_name_no_space(char client[]) {
     return true;
 }
 
+char *format_input(char client[]) {
+    client[0] = toupper(client[0]);
+    for (int i = 1; client[i] != '\0'; i++) {
+        if(client[i - 1] == '-'){
+            client[i] = toupper(client[i]);
+        } else {
+            client[i] =  tolower(client[i]);
+        }
+    }
+    return client; 
+}
+
 bool is_bissextile(int year) {
     return (year % 4 == 0) && 
     ((year % 100 != 0) || (year % 400 == 0));
@@ -126,15 +138,16 @@ void create_new_reservation(client_t *client, int number_of_client) {
         scanf(" %50[^\n]", client[number_of_client].last_name);
     } while (!is_client_name_no_space(client[number_of_client].last_name));
     if(is_client_name_no_space(client[number_of_client].last_name)) {
-        client[number_of_client].last_name[0] = toupper(client[number_of_client].last_name[0]);
+        format_input(client[number_of_client].last_name);
     }
+    //printf("debug : %s", client->last_name);
     
     do {
         printf("Prénom : ");
         scanf(" %50[^\n]", client[number_of_client].first_name);
     } while (!is_client_name_no_space(client[number_of_client].first_name));
     if(is_client_name_no_space(client[number_of_client].first_name)) {
-        client[number_of_client].first_name[0] = toupper(client[number_of_client].first_name[0]);
+        format_input(client[number_of_client].first_name);
     }
     
     do {
