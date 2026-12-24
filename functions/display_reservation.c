@@ -33,14 +33,14 @@ void display_reservation(client_t *client, int number_of_client) {
         scanf(" %50[^\n]", research_last_name);
     } while (!is_client_name_no_space(research_last_name));
     if(is_client_name_no_space(research_last_name)) {
-        research_last_name[0] = toupper(research_last_name[0]);
+        format_input(research_last_name);
     }
     do {
         printf("Prénom : ");
         scanf(" %50[^\n]", research_first_name);
     } while (!is_client_name_no_space(research_first_name));
     if(is_client_name_no_space(research_first_name)) {
-        research_first_name[0] = toupper(research_first_name[0]);
+        format_input(research_first_name);
     }
 
     for (int i = 0; i < number_of_client; i++) {
