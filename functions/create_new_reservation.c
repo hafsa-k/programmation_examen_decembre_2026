@@ -150,6 +150,7 @@ void create_new_reservation(client_t *client, int number_of_client) {
    
     save_client_id(client[number_of_client].client_id, client[number_of_client].first_name, client[number_of_client].last_name, client, number_of_client);
     number_of_client++;
+    printf("Votre réservation vous revient à %i€\n", calcul_price(client, price, client->number_night));
     //return to starting point 
     choice_client(client, number_of_client);
 }
