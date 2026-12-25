@@ -2,6 +2,7 @@
 #include <string.h>
 #include "./../functions/choice_client.h"
 #include "./element_related_to_date.h"
+// The fonction is_already_client has the comment about the invariant
 
 bool is_already_client(char first_name[], char last_name[], client_t client[], int number_of_client) {
     for( int i = 0; i < number_of_client; i++) {
@@ -9,6 +10,7 @@ bool is_already_client(char first_name[], char last_name[], client_t client[], i
             return true;
         }
     }
+    // INV : Aucun client entre client[0] et client[i-1] ne correspond pas au ceux déjà parcouru 
     return false;
 }
 
